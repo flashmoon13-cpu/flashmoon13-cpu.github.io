@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Memories</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-image: url('https://i.imghippo.com/files/thgs2542gI.jpg');
+      background-size: cover;
+      background-position: center;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+
+    .notebook-container {
+      width: 85%;
+      max-width: 850px;
+      height: 75%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .notebook {
+      width: 70%;
+      height: 70%;
+      background-image: url('https://i.imghippo.com/files/yBmR4172IM.jpg'); /* fixed notebook image */
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      padding: 5px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .letter {
+      width: 90%;
+      height: 80%;
+      font-family: 'Indie Flower', cursive;
+      font-size: 1.3em;
+      color: #2c3e50;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background-color: #2c3e50;
+      margin-left: 2px;
+      animation: blink 1s step-start infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="notebook-container">
+  <div class="notebook">
+    <div class="letter" id="letter"></div>
+  </div>
+</div>
+
+<script>
+  const message = `My Greatest Love,
+ 
+Geanne/Love if you read this, it is our 20th Monthsary, I know we’re not together now, I still want to greet you/us today. This is the date that you accepted me as your boyfriend. This is the date full of excitement and happiness. I want  to say thank you. Thank you for this opportunity you gave me that show that I give the best version of me and tungod na sa imoha  and what  I am capable of being a boyfriend. Thank you for everything you’ve done for us, for all the love you’ve given me, for the time, care, and effort you put into our relationship. I’m really grateful for everything.
+
+Since we met, you’ve made my life happier. You treated me in ways I always wanted, you made me feel special, and you even welcomed me into your family. I’ll never forget all the kindness and love you’ve shown me. Wala gud ko kalimot tungod ni Christian nag kaila ta love, ug wala ko nag regret nga nag kaila ta. I love you so much.
+
+I wish we could go back to the days when we were just happy together, without fights or problems. I’m really sorry for the mistakes I made that hurt you and our relationship. Seeing you cry or feel hurt because of me really broke my heart.
+
+I want you to be happy, even if it means I have to let go. I know I may not have been the person you dreamed of, and it hurts to realize that. But I want you to know I gave my best for you, for us. I never wanted anyone else—I just wanted to stay by your side.
+
+Thank you for being part of my life and for all the beautiful memories we shared. I hope you find happiness and love in everything you do. You will always have a special place in my heart. Love gihigugma tika ug maayo love ug walay lain makalabaw pa ana bisan si kinsa, be my GREATEST LOVE. Siguro e-accept nalng nako na bisan pa ug unsaon nato pag okay sa mga butang dili gud moayun, or sguro tungod ni sa akong batasan sab maong ing ani. Dili ko gusto moabot ta sa ing ani man, love kaayo tika. Pero dili ko gusto masakitan paka ug maayo tungod sa nag stay ta. I'll always be your number one supporter for what you'll do. I am here if naa kay gikalain naa rako maminaw sa imoha. Take care always love, I LOVE YOU SO MUCH. Again Happy 20th Monthsarry Love`;
+
+  const letterDiv = document.getElementById('letter');
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  letterDiv.appendChild(cursor);
+
+  let index = 0;
+
+  function typeWriter() {
+    if (index < message.length) {
+      letterDiv.innerHTML = message.substring(0, index + 1);
+      letterDiv.appendChild(cursor);
+      index++;
+      setTimeout(typeWriter, 40);
+    } else {
+      cursor.remove();
+    }
+  }
+
+  typeWriter();
+</script>
+
+</body>
+</html>
